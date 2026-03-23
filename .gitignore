@@ -1,0 +1,60 @@
+# =============================================
+# OPS-TRACE — Root .gitignore
+# =============================================
+
+# Private planning & internal docs
+OPS-TRACE — Inventory, Logistics project.md
+
+# ── Environment files ──────────────────────
+.env
+.env.local
+.env.development
+.env.development.local
+.env.test
+.env.test.local
+.env.production
+.env.production.local
+.env.staging
+backend/.env
+
+# ── Frontend (Next.js) ─────────────────────
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/.vercel/
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+frontend/.pnpm-debug.log*
+frontend/.DS_Store
+
+# ── Backend (Python / FastAPI) ─────────────
+backend/__pycache__/
+backend/*.pyc
+backend/*.pyo
+backend/*.pyd
+backend/.Python
+backend/.venv/
+backend/venv/
+backend/env/
+backend/ENV/
+backend/*.egg-info/
+backend/dist/
+backend/build/
+backend/.mypy_cache/
+backend/.pytest_cache/
+backend/htmlcov/
+
+# ── General ────────────────────────────────
+.DS_Store
+Thumbs.db
+*.log
+*.swp
+*.swo
+*~
+.idea/
+.vscode/settings.json
+
+# ── Docker ─────────────────────────────────
+*.dockerignore
+docker-compose.override.yml
