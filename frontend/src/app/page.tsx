@@ -87,7 +87,7 @@ export default function DashboardPage() {
       // Aggregate inventory by part
       const agg: Record<string, InventoryRow> = {};
       for (const row of luRes.data ?? []) {
-        const part = row.parts as { part_number: string; description: string } | null;
+        const part = (row.parts as unknown as { part_number: string; description: string }[])?.[0];
         if (!part) continue;
         const key = part.part_number;
         if (!agg[key]) agg[key] = { part_number: part.part_number, description: part.description, total_quantity: 0 };

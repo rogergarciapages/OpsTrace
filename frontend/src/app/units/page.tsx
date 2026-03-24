@@ -37,7 +37,15 @@ export default function UnitsPage() {
       .select("*, parts(part_number, description), locations:current_location_id(code)")
       .order("created_at", { ascending: false })
       .limit(100);
-    setUnits((data ?? []) as Unit[]);
+    
+    // Supabase returns related objects as arrays when joining
+    const formatted = (data ?? []).map((u: any) => ({
+      ...u,
+      parts: Array.isArray(u.parts) ? u.parts[0] : u.parts,
+      locations: Array.isArray(u.locations) ? u.locations[0] : u.locations,
+    }));
+
+    setUnits(formatted as Unit[]);
     setLoading(false);
   }, []);
 

@@ -129,7 +129,7 @@ PAL-MAD-20260320-0001
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/your-username/OpsTrace.git
+git clone https://github.com/rogergarciapages/OpsTrace.git
 cd OpsTrace
 ```
 

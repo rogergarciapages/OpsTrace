@@ -43,9 +43,10 @@ export default function LocationsPage() {
       .eq("status", "available");
 
     const agg: Record<string, number> = {};
-    for (const row of data ?? []) {
-      const pn = (row.parts as { part_number: string } | null)?.part_number ?? "Unknown";
-      agg[pn] = (agg[pn] ?? 0) + row.quantity;
+    for (const row of (data as any) ?? []) {
+      const parts = Array.isArray(row.parts) ? row.parts[0] : row.parts;
+      const pn = (parts as { part_number: string } | null)?.part_number ?? "Unknown";
+      agg[pn] = (agg[pn] ?? 0) + (row.quantity || 0);
     }
     setInventory(
       Object.entries(agg)
